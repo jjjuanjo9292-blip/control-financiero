@@ -1,0 +1,610 @@
+/* =========================================
+   VARIABLES DE COLOR (Fáciles de cambiar)
+   ========================================= */
+:root {
+  --fondo: #0f172a;
+  --tarjeta: #1e293b;
+  --tarjeta-suave: #273449;
+  --borde: #334155;
+  --texto: #f8fafc;
+  --texto-secundario: #94a3b8;
+  --primario: #3b82f6;
+  --primario-hover: #2563eb;
+  --verde: #10b981;
+  --verde-hover: #059669;
+  --rojo: #ef4444;
+  --rojo-hover: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+  padding: 24px 16px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   ENCABEZADO Y SECCIONES
+   ========================================= */
+header {
+  text-align: center;
+  margin-bottom: 28px;
+  padding: 24px;
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+header p {
+  color: #dbeafe;
+  margin-top: 4px;
+  font-size: 0.95rem;
+}
+
+section {
+  background-color: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+  color: var(--texto);
+  border-left: 4px solid var(--primario);
+  padding-left: 10px;
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+  color: var(--texto-secundario);
+}
+
+/* =========================================
+   TARJETAS DE RESUMEN (Ingresos / Gastos / Saldo)
+   ========================================= */
+.resumen,
+.tarjetas-resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+.tarjeta,
+.card {
+  background-color: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.tarjeta:hover,
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.tarjeta p,
+.card p {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* =========================================
+   FORMULARIOS E INPUTS
+   ========================================= */
+.grid-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+}
+
+input,
+select {
+  background-color: var(--fondo);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input,
+select {
+  color-scheme: dark;
+  /* ...deja el resto de propiedades igual... */
+}
+
+input:focus,
+select:focus {
+  border-color: var(--primario);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+/* Botón principal de formularios */
+button[type="submit"] {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primario), #6366f1);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+button[type="submit"]:hover {
+  opacity: 0.92;
+}
+
+button[type="submit"]:active {
+  transform: scale(0.99);
+}
+
+/* =========================================
+   HISTORIAL DE MOVIMIENTOS
+   ========================================= */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+ul li {
+  background-color: var(--tarjeta-suave);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   CARPETA DE DEUDAS
+   ========================================= */
+#lista-deudas {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.tarjeta-deuda {
+  background-color: var(--tarjeta-suave);
+  border: 1px solid var(--borde);
+  border-left: 5px solid var(--rojo);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.info-deuda h4 {
+  font-size: 1.1rem;
+  color: var(--texto);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.info-deuda p {
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+  margin: 2px 0;
+}
+
+.info-deuda strong {
+  color: var(--texto);
+}
+
+/* =========================================
+   BOTONES DE ACCIÓN (Pagar y Eliminar)
+   ========================================= */
+.acciones-deuda {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-pagar {
+  background-color: var(--verde);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-pagar:hover {
+  background-color: var(--verde-hover);
+}
+
+.btn-eliminar {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-eliminar:hover {
+  background-color: var(--rojo);
+  color: white;
+}
+/* =========================================
+   CARPETAS DESPLEGABLES (Movimientos y Deudas)
+   ========================================= */
+.carpeta {
+  background-color: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.carpeta summary {
+  list-style: none;
+  padding: 18px 22px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--texto);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.carpeta summary:hover {
+  background-color: var(--tarjeta-suave);
+}
+
+/* Oculta la flecha por defecto en Chrome/Safari */
+.carpeta summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Flecha personalizada */
+.carpeta summary::after {
+  content: "▾";
+  font-size: 1.3rem;
+  color: var(--primario);
+  transition: transform 0.25s ease;
+}
+
+/* Gira la flecha cuando la carpeta está abierta */
+.carpeta[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.carpeta[open] summary {
+  border-bottom: 1px solid var(--borde);
+}
+
+.contenido-carpeta {
+  padding: 20px 22px;
+}
+/* =========================================
+   BARRA DE EXPORTACIÓN EXCEL
+   ========================================= */
+.controles-excel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+}
+
+.controles-excel .campo {
+  flex: 1;
+  min-width: 180px;
+}
+
+.btn-excel {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn-excel:hover {
+  opacity: 0.92;
+}
+
+.btn-excel:active {
+  transform: scale(0.98);
+}
+/* =========================================
+   FILTRO DE MES EN PANTALLA PRINCIPAL
+   ========================================= */
+.barra-filtro-mes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  background-color: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 12px 18px;
+}
+
+.barra-filtro-mes label {
+  font-size: 0.95rem;
+  color: var(--texto);
+  margin: 0;
+}
+
+.barra-filtro-mes input[type="month"] {
+  max-width: 200px;
+  cursor: pointer;
+}
+/* =========================================
+   BARRA DE RESPALDO JSON
+   ========================================= */
+.controles-respaldo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-respaldo {
+  flex: 1;
+  min-width: 180px;
+  text-align: center;
+  background-color: var(--tarjeta-suave);
+  color: var(--texto);
+  border: 1px solid var(--primario);
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-respaldo:hover {
+  background-color: var(--primario);
+  color: white;
+}
+
+.btn-importar {
+  border-color: var(--texto-secundario);
+}
+
+.btn-importar:hover {
+  background-color: var(--borde);
+  border-color: var(--texto);
+}
+/* =========================================
+   BOTÓN EDITAR EN MOVIMIENTOS
+   ========================================= */
+.acciones-mov {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.btn-editar {
+  background-color: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-editar:hover {
+  background-color: var(--primario);
+  color: white;
+}
+/* =========================================
+   RESUMEN VISUAL POR CATEGORÍAS
+   ========================================= */
+.lista-categorias {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.item-categoria {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.info-categoria {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  color: var(--texto);
+}
+
+.info-categoria span:last-child {
+  color: var(--texto-secundario);
+  font-weight: 600;
+}
+
+.barra-fondo {
+  width: 100%;
+  height: 10px;
+  background-color: var(--fondo);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+}
+
+.barra-progreso {
+  height: 100%;
+  background: linear-gradient(90deg, #ef4444, #f97316);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+/* =========================================
+   PANTALLA DE LOGIN Y BARRA DE USUARIO
+   ========================================= */
+.pantalla-auth {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.tarjeta-auth {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tarjeta-auth h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.subtitulo-auth {
+  margin: 0;
+  text-align: center;
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+}
+
+.auth-mensaje {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #f87171;
+  text-align: center;
+  min-height: 18px;
+}
+
+.botones-auth {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-primario {
+  background-color: var(--primario);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secundario {
+  background-color: transparent;
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secundario:hover {
+  border-color: var(--primario);
+}
+
+.barra-usuario {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+
+.btn-salir {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-salir:hover {
+  background-color: #ef4444;
+  color: white;
+}
