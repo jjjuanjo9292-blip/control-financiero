@@ -273,7 +273,7 @@ const acciones = document.createElement('div');
 function pagarCuota(idDeuda) {
     // Buscamos la deuda exacta por su ID
     const deuda = deudas.find(function(item) {
-        return item.edi === idDeuda;
+        return item.ed === idDeuda;
     });
 
     if (!deuda) return;
