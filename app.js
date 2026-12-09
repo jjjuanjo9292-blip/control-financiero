@@ -781,4 +781,54 @@ auth.onAuthStateChanged(function(user) {
   }
 });
 
+// Personalizar categorías (Agregar y Eliminar)
+const btnAgregarCategoria = document.getElementById('btn-agregar-categoria');
+const btnEliminarCategoria = document.getElementById('btn-eliminar-categoria');
+
+btnAgregarCategoria.addEventListener('click', function() {
+  const tipoActual = document.getElementById('tipo').value;
+  const nuevaCat = prompt('Escribe el nombre de la nueva categoría:');
+
+  if (!nuevaCat || !nuevaCat.trim()) return;
+  const nombreLimpio = nuevaCat.trim();
+
+  const lista = tipoActual === 'ingreso' ? categoriasIngreso : categoriasGastos;
+
+  // Evitar duplicados (sin importar mayúsculas/minúsculas)
+  if (lista.some(cat => cat.toLowerCase() === nombreLimpio.toLowerCase())) {
+    alert('Esa categoría ya existe.');
+    return;
+  }
+
+  lista.push(nombreLimpio);
+  guardarEnNube();
+
+  // Refresca el desplegable y selecciona la categoría recién creada
+  document.getElementById('tipo').dispatchEvent(new Event('change'));
+  document.getElementById('categoria').value = nombreLimpio;
+});
+
+btnEliminarCategoria.addEventListener('click', function() {
+  const tipoActual = document.getElementById('tipo').value;
+  const selectCat = document.getElementById('categoria');
+  const catSeleccionada = selectCat.value;
+
+  if (!catSeleccionada) return;
+  if (catSeleccionada === 'Otros' || catSeleccionada === 'Pago de obligación (Deuda)') {
+    alert('Esta categoría base no se puede eliminar.');
+    return;
+  }
+
+  if (!confirm(`¿Eliminar la categoría "${catSeleccionada}"?`)) return;
+
+  if (tipoActual === 'ingreso') {
+    categoriasIngreso = categoriasIngreso.filter(c => c !== catSeleccionada);
+  } else {
+    categoriasGastos = categoriasGastos.filter(c => c !== catSeleccionada);
+  }
+
+  guardarEnNube();
+  document.getElementById('tipo').dispatchEvent(new Event('change'));
+});
+
 actualizarPantalla();
