@@ -1,20 +1,23 @@
-// 1. LISTAS DE CATEGORÍAS (Arreglos)
-const categoriasIngreso = [
+// 1. LISTAS DE CATEGORÍAS GENÉRICAS POR DEFECTO
+const categoriasIngresoDefault = [
     "Salario",
+    "Negocio / Independiente",
     "Otros"
 ];
 
-const categoriasGastos = [
-    "Supermercado (comida)",
-    "Pago de obligación (Deuda)",
+const categoriasGastosDefault = [
+    "Alimentación",
+    "Vivienda",
     "Servicios",
-    "internet",
+    "Transporte",
     "Salud",
-    "Salud Prepagada",
-    "Seguro carro",
-    "Arriendo",
+    "Pago de obligación (Deuda)",
+    "Entretenimiento",
     "Otros"
 ];
+
+let categoriasIngreso = [...categoriasIngresoDefault];
+let categoriasGastos = [...categoriasGastosDefault];
 
 // 2. CONECTAMOS CON LOS MENÚS DEL HTML
 const selectTipo = document.getElementById('tipo');
