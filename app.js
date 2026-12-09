@@ -133,6 +133,9 @@ function actualizarPantalla() {
     vacio.textContent = 'No hay movimientos registrados en este mes.';
     listaMovimientos.appendChild(vacio);
   } else {
+    // Agrupamos los movimientos del mes por fecha y sumamos los totales del mes
+    const gruposPorDia = {};
+
     movimientosDelMes.forEach(function(mov) {
       if (mov.tipo === "ingreso") {
         ingresosMes += mov.monto;
@@ -140,6 +143,78 @@ function actualizarPantalla() {
         gastosMes += mov.monto;
       }
 
+      if (!gruposPorDia[mov.fecha]) {
+        gruposPorDia[mov.fecha] = [];
+      }
+      gruposPorDia[mov.fecha].push(mov);
+    });
+
+    // Ordenamos los días del más reciente al más antiguo
+    const fechasOrdenadas = Object.keys(gruposPorDia).sort(function(a, b) {
+      const diaA = parseInt(a.split('/')[0], 10) || 0;
+      const diaB = parseInt(b.split('/')[0], 10) || 0;
+      return diaB - diaA;
+    });
+
+    // Creamos un desplegable (<details>) por cada día
+    fechasOrdenadas.forEach(function(fecha) {
+      const movsDelDia = gruposPorDia[fecha];
+
+      const liGrupo = document.createElement('li');
+      liGrupo.className = 'grupo-dia';
+
+      const details = document.createElement('details');
+
+      const summary = document.createElement('summary');
+      summary.className = 'titulo-dia';
+      const etiquetaCant = movsDelDia.length === 1 ? '1 movimiento' : `${movsDelDia.length} movimientos`;
+      summary.textContent = `📅 ${fecha} (${etiquetaCant})`;
+
+      const ulDia = document.createElement('ul');
+      ulDia.className = 'lista-dia';
+
+      movsDelDia.forEach(function(mov) {
+        const item = document.createElement('li');
+        const signo = mov.tipo === "ingreso" ? "+" : "-";
+
+        const textoMov = document.createElement('span');
+        textoMov.textContent = `${mov.categoria} (${mov.descripcion}): ${signo}$${mov.monto.toLocaleString('es-CO')}`;
+
+        // Contenedor para los botones (Editar y Eliminar)
+        const contenedorBotones = document.createElement('div');
+        contenedorBotones.className = 'acciones-mov';
+
+        // Botón Editar
+        const btnEditarMov = document.createElement('button');
+        btnEditarMov.className = 'btn-editar';
+        btnEditarMov.textContent = 'Editar';
+        btnEditarMov.addEventListener('click', function() {
+          editarMovimiento(mov.id);
+        });
+
+        // Botón Eliminar
+        const btnEliminarMov = document.createElement('button');
+        btnEliminarMov.className = 'btn-eliminar';
+        btnEliminarMov.textContent = 'X';
+        btnEliminarMov.addEventListener('click', function() {
+          eliminarMovimiento(mov.id);
+        });
+
+        contenedorBotones.appendChild(btnEditarMov);
+        contenedorBotones.appendChild(btnEliminarMov);
+
+        item.appendChild(textoMov);
+        item.appendChild(contenedorBotones);
+
+        ulDia.appendChild(item);
+      });
+
+      details.appendChild(summary);
+      details.appendChild(ulDia);
+      liGrupo.appendChild(details);
+      listaMovimientos.appendChild(liGrupo);
+    });
+  }
      // Creamos el renglón para el historial
       const item = document.createElement('li');
       const signo = mov.tipo === "ingreso" ? "+" : "-";
