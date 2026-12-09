@@ -608,3 +608,31 @@ ul li {
   background-color: #ef4444;
   color: white;
 }
+.categoria-control {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.categoria-control select {
+  flex: 1;
+}
+
+.btn-cat {
+  width: 38px;
+  border: none;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-cat:hover {
+  opacity: 0.9;
+}
+
+.btn-cat-borrar {
+  background-color: #ef4444;
+}
