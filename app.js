@@ -730,7 +730,9 @@ function guardarEnNube() {
 
   db.ref('usuarios/' + usuarioConectado.uid).set({
     movimientos: movimientos,
-    deudas: deudas
+    deudas: deudas,
+    categoriasIngreso: categoriasIngreso,
+    categoriasGastos: categoriasGastos
   }).catch(function(error) {
     console.error('Error al guardar en la nube:', error);
   });
@@ -748,6 +750,20 @@ function cargarDatosUsuario(uid) {
       movimientos = [];
       deudas = [];
     }
+
+    if (datos) {
+      movimientos = datos.movimientos || [];
+      deudas = datos.deudas || [];
+      categoriasIngreso = datos.categoriasIngreso || [...categoriasIngresoDefault]; // <-- nueva
+      categoriasGastos = datos.categoriasGastos || [...categoriasGastosDefault];    // <-- nueva
+    } else {
+      movimientos = [];
+      deudas = [];
+      categoriasIngreso = [...categoriasIngresoDefault]; // <-- nueva
+      categoriasGastos = [...categoriasGastosDefault];   // <-- nueva
+    }
+
+    document.getElementById('tipo').dispatchEvent(new Event('change')); // <-- nueva
 
     actualizarPantalla();
     mostrarDeudas();
