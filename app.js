@@ -215,43 +215,7 @@ function actualizarPantalla() {
       listaMovimientos.appendChild(liGrupo);
     });
   }
-     // Creamos el renglón para el historial
-      const item = document.createElement('li');
-      const signo = mov.tipo === "ingreso" ? "+" : "-";
-
-      const textoMov = document.createElement('span');
-      textoMov.textContent = `${mov.fecha} | ${mov.categoria} (${mov.descripcion}): ${signo}$${mov.monto.toLocaleString('es-CO')}`;
-
-      // Contenedor para los botones (Editar y Eliminar)
-      const contenedorBotones = document.createElement('div');
-      contenedorBotones.className = 'acciones-mov';
-
-      // Botón Editar
-      const btnEditarMov = document.createElement('button');
-      btnEditarMov.className = 'btn-editar';
-      btnEditarMov.textContent = 'Editar';
-      btnEditarMov.addEventListener('click', function() {
-        editarMovimiento(mov.id);
-      });
-
-      // Botón Eliminar
-      const btnEliminarMov = document.createElement('button');
-      btnEliminarMov.className = 'btn-eliminar';
-      btnEliminarMov.textContent = 'X';
-      btnEliminarMov.addEventListener('click', function() {
-        eliminarMovimiento(mov.id);
-      });
-
-      contenedorBotones.appendChild(btnEditarMov);
-      contenedorBotones.appendChild(btnEliminarMov);
-
-      item.appendChild(textoMov);
-      item.appendChild(contenedorBotones);
-
-      listaMovimientos.appendChild(item);
-    });
-  }
-
+    
   // 3. ACTUALIZAMOS LAS 3 TARJETAS DE ARRIBA
   textoIngresos.textContent = `$${ingresosMes.toLocaleString('es-CO')}`;
   textoGastos.textContent = `$${gastosMes.toLocaleString('es-CO')}`;
