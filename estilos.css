@@ -636,3 +636,40 @@ ul li {
 .btn-cat-borrar {
   background-color: #ef4444;
 }
+/* Desplegables por día en Movimientos */
+.grupo-dia {
+  list-style: none;
+  padding: 0 !important;
+  margin-bottom: 8px;
+  border: none !important;
+  background: transparent !important;
+  display: block !important;
+}
+
+.grupo-dia details {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  padding: 6px 10px;
+}
+
+.titulo-dia {
+  font-weight: bold;
+  cursor: pointer;
+  padding: 4px 0;
+  color: #1e293b;
+}
+
+.lista-dia {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 8px;
+}
+
+.lista-dia li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-top: 1px solid #e2e8f0;
+}
