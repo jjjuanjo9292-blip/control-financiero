@@ -1,0 +1,19 @@
+{
+  "name": "Mi Control Financiero",
+  "short_name": "Mis Finanzas",
+  "description": "Control personal de ingresos, gastos y deudas",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#2563eb",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icono.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
