@@ -2,14 +2,14 @@
    VARIABLES DE COLOR (Fáciles de cambiar)
    ========================================= */
 :root {
-  --fondo: #0f172a;
-  --tarjeta: #1e293b;
-  --tarjeta-suave: #273449;
-  --borde: #334155;
-  --texto: #f8fafc;
-  --texto-secundario: #94a3b8;
-  --primario: #3b82f6;
-  --primario-hover: #2563eb;
+  --fondo: #f1f5f9;
+  --tarjeta: #ffffff;
+  --tarjeta-suave: #f8fafc;
+  --borde: #e2e8f0;
+  --texto: #0f172a;
+  --texto-secundario: #64748b;
+  --primario: #2563eb;
+  --primario-hover: #1d4ed8;
   --verde: #10b981;
   --verde-hover: #059669;
   --rojo: #ef4444;
@@ -40,6 +40,7 @@ header {
   margin-bottom: 28px;
   padding: 24px;
   background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  color: white;
   border-radius: 16px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
@@ -152,7 +153,7 @@ select {
 
 input,
 select {
-  color-scheme: dark;
+  color-scheme: light;
   /* ...deja el resto de propiedades igual... */
 }
 
@@ -672,4 +673,59 @@ ul li {
   align-items: center;
   padding: 6px 0;
   border-top: 1px solid #e2e8f0;
+}
+/* =========================================
+   ACENTOS DE COLOR (INGRESOS VERDE / GASTOS ROJO)
+   ========================================= */
+
+/* Sombras más suaves para modo claro */
+section, .carpeta, .tarjeta, .card {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+/* Botones editar/eliminar más legibles en fondo claro */
+.btn-editar {
+  background-color: #eff6ff;
+  color: #2563eb;
+  border-color: #bfdbfe;
+}
+
+.btn-eliminar, .btn-salir {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+/* Movimientos del día: Verde para ingresos, Rojo para gastos */
+.lista-dia li.mov-ingreso {
+  border-left: 4px solid var(--verde);
+  background-color: #ecfdf5;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+.lista-dia li.mov-ingreso span {
+  color: #065f46;
+  font-weight: 500;
+}
+
+.lista-dia li.mov-gasto {
+  border-left: 4px solid var(--rojo);
+  background-color: #fef2f2;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+.lista-dia li.mov-gasto span {
+  color: #991b1b;
+  font-weight: 500;
+}
+
+/* Tarjetas de Deudas con acento rojo suave */
+.tarjeta-deuda {
+  background-color: #fff5f5;
+  border-color: #fecaca;
+  border-left: 5px solid var(--rojo);
 }
