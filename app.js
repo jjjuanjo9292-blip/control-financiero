@@ -175,6 +175,7 @@ function actualizarPantalla() {
 
       movsDelDia.forEach(function(mov) {
         const item = document.createElement('li');
+        item.className = mov.tipo === "ingreso" ? "mov-ingreso" : "mov-gasto";
         const signo = mov.tipo === "ingreso" ? "+" : "-";
 
         const textoMov = document.createElement('span');
