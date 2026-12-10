@@ -729,3 +729,39 @@ section, .carpeta, .tarjeta, .card {
   border-color: #fecaca;
   border-left: 5px solid var(--rojo);
 }
+/* =========================================
+   COLORES EN TARJETAS DE RESUMEN SUPERIOR
+   ========================================= */
+
+/* 1. Saldo disponible (Azul) */
+.tarjeta:nth-child(1),
+.card:nth-child(1) {
+  border-top: 5px solid var(--primario);
+  background-color: #eff6ff;
+}
+.tarjeta:nth-child(1) p,
+.card:nth-child(1) p {
+  color: #1d4ed8;
+}
+
+/* 2. Ingresos del mes (Verde) */
+.tarjeta:nth-child(2),
+.card:nth-child(2) {
+  border-top: 5px solid var(--verde);
+  background-color: #ecfdf5;
+}
+.tarjeta:nth-child(2) p,
+.card:nth-child(2) p {
+  color: #059669;
+}
+
+/* 3. Gastos del mes (Rojo) */
+.tarjeta:nth-child(3),
+.card:nth-child(3) {
+  border-top: 5px solid var(--rojo);
+  background-color: #fef2f2;
+}
+.tarjeta:nth-child(3) p,
+.card:nth-child(3) p {
+  color: #dc2626;
+}
